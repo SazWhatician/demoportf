@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER | Link</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@200;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@barba/core"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'obsidian': '#0a0a0a', 'charcoal': '#121212', 'champagne': '#F3E5AB', 'gold-leaf': '#C5A059', 'silver': '#C0C0C0' },
+                    fontFamily: { 'luxury': ['"Italiana"', 'serif'], 'tech': ['"Manrope"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0a0a; color: #F3E5AB; cursor: none; overflow-x: hidden; }
+        ::selection { background: #C5A059; color: #000; }
+        .grain-overlay { position: fixed; inset: 0; background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.05%22/%3E%3C/svg%3E'); pointer-events: none; z-index: 50; opacity: 0.4; }
+        .cursor-dot { position: fixed; width: 8px; height: 8px; background: #C5A059; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+        .cursor-circle { position: fixed; width: 40px; height: 40px; border: 1px solid rgba(197, 160, 89, 0.5); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 9999; transition: all 0.3s; mix-blend-mode: difference; }
+        body.hovering .cursor-circle { width: 60px; height: 60px; background-color: rgba(197, 160, 89, 0.1); border-color: #C5A059; }
+        .nav-item { position: relative; overflow: hidden; }
+        .nav-item::before { content: attr(data-text); position: absolute; top: 100%; left: 0; width: 100%; color: #C5A059; transition: top 0.3s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .nav-item:hover::before { top: 0; }
+        .nav-item span { display: block; transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .nav-item:hover span { transform: translateY(-100%); }
+        .shutter-blind { position: fixed; top: 0; width: 25vw; height: 100vh; background: #C5A059; z-index: 100; transform: scaleY(0); transform-origin: bottom; }
+        .blind-1 { left: 0; } .blind-2 { left: 25vw; } .blind-3 { left: 50vw; } .blind-4 { left: 75vw; }
+    </style>
+</head>
+<body data-barba="wrapper">
+
+    <div class="grain-overlay"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"></div>
+    <div class="shutter-blind blind-1"></div><div class="shutter-blind blind-2"></div><div class="shutter-blind blind-3"></div><div class="shutter-blind blind-4"></div>
+
+    <nav class="fixed top-0 w-full px-12 py-8 flex justify-between items-center z-50 mix-blend-difference">
+        <a href="index.html" class="text-2xl font-luxury tracking-widest text-gold-leaf hover:text-champagne transition-colors" data-cursor="hover">AETHER</a>
+        <div class="flex gap-12 font-tech text-xs tracking-[0.2em] uppercase text-silver">
+            <a href="index.html" class="nav-item" data-text="NEXUS" data-cursor="hover"><span>NEXUS</span></a>
+            <a href="about.html" class="nav-item" data-text="EGO" data-cursor="hover"><span>EGO</span></a>
+            <a href="projects.html" class="nav-item" data-text="OPUS" data-cursor="hover"><span>OPUS</span></a>
+            <a href="contact.html" class="nav-item" data-text="LINK" data-cursor="hover"><span>LINK</span></a>
+        </div>
+    </nav>
+
+    <main data-barba="container" data-barba-namespace="contact" class="min-h-screen flex flex-col justify-center items-center relative overflow-hidden">
+        
+        <!-- Background Decor -->
+        <div class="absolute w-full h-[1px] bg-white/10 top-1/2 left-0 transform -translate-y-1/2 z-0"></div>
+        <div class="absolute w-[1px] h-full bg-white/10 left-1/2 top-0 transform -translate-x-1/2 z-0"></div>
+
+        <div class="z-10 text-center mix-blend-screen">
+            <p class="font-tech text-gold-leaf tracking-[0.5em] text-xs mb-8 reveal-center">SECURE CHANNEL</p>
+            
+            <a href="mailto:hello@aether.design" class="block font-luxury text-[8vw] lg:text-[10vw] leading-none text-champagne hover:text-gold-leaf transition-colors duration-500 reveal-center" data-cursor="hover">
+                INITIATE
+            </a>
+            
+            <div class="mt-16 flex gap-16 justify-center font-tech text-xs tracking-widest text-gray-400 reveal-center">
+                <a href="#" class="hover:text-white transition-colors" data-cursor="hover">INSTAGRAM</a>
+                <a href="#" class="hover:text-white transition-colors" data-cursor="hover">TWITTER</a>
+                <a href="#" class="hover:text-white transition-colors" data-cursor="hover">LINKEDIN</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function initCursor() {
+            const dot = document.querySelector('.cursor-dot');
+            const circle = document.querySelector('.cursor-circle');
+            window.addEventListener('mousemove', (e) => {
+                gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+                gsap.to(circle, { x: e.clientX, y: e.clientY, duration: 0.3 });
+            });
+            const hoverables = document.querySelectorAll('a, button, [data-cursor="hover"]');
+            hoverables.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+        }
+
+        function initPageAnimations() {
+            gsap.from(".reveal-center", { scale: 1.1, opacity: 0, duration: 1.2, stagger: 0.2, ease: "expo.out" });
+            initCursor();
+        }
+
+        barba.init({
+            sync: true,
+            transitions: [{
+                name: 'luxury-wipe',
+                async leave(data) {
+                    const done = this.async();
+                    await gsap.to(data.current.container, { opacity: 0, duration: 0.4 });
+                    await gsap.to('.shutter-blind', { scaleY: 1, transformOrigin: 'bottom', stagger: 0.05, duration: 0.6, ease: 'power2.inOut' });
+                    done();
+                },
+                async enter(data) {
+                    gsap.set(data.next.container, { opacity: 0 });
+                    window.scrollTo(0, 0);
+                    const tl = gsap.timeline();
+                    tl.to('.shutter-blind', { scaleY: 0, transformOrigin: 'top', stagger: 0.05, duration: 0.6, ease: 'power2.inOut' })
+                      .to(data.next.container, { opacity: 1, duration: 0.8, onComplete: () => initPageAnimations() }, "-=0.4");
+                },
+                async once(data) { initPageAnimations(); }
+            }]
+        });
+        initCursor();
+    </script>
+</body>
+</html>

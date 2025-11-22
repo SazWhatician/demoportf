@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --lux-dark: #0c0f14;
+  --lux-light: #f5f5f7;
+  --lux-accent: #00eaff;
+  --lux-accent-glow: 0 0 20px #00eaff;
+  --lux-gradient: linear-gradient(135deg, #00eaff, #0066ff);
+}
+
+[data-theme="light"] {
+  --lux-dark: #f5f5f7;
+  --lux-light: #0c0f14;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--lux-dark);
+  color: var(--lux-light);
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  background: var(--lux-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+  position: relative;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--lux-gradient);
+  transition: 0.25s ease-in-out;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.glow-btn {
+  padding: 12px 32px;
+  border-radius: 50px;
+  border: 2px solid var(--lux-accent);
+  background: transparent;
+  color: var(--lux-accent);
+  transition: 0.3s;
+  font-family: 'Orbitron';
+}
+
+.glow-btn:hover {
+  box-shadow: var(--lux-accent-glow);
+  transform: scale(1.05);
+}
+
+/* page fade for barba */
+.page {
+  opacity: 0;
+}
